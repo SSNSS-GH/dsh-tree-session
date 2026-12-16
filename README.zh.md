@@ -66,6 +66,14 @@ dsh plugin --profile web add ./dsh-tree-session-0.4.0.tgz
 
 `dsh plugin add` 会自动把依赖写入 profile 的 `package.json`，并将该 bundle 追加到 `dsh.profile.bundles`。
 
+### 从 GitHub Release 安装
+
+推送 `v*` tag 时，GitHub Actions 会自动构建 tarball 并创建/更新 Release。也可以直接用 Release 附件 URL 安装：
+
+```bash
+dsh plugin --profile web add https://github.com/SSNSS-GH/dsh-tree-session/releases/download/v0.4.0/dsh-tree-session-0.4.0.tgz
+```
+
 ### 验证
 
 ```bash
@@ -105,6 +113,8 @@ node scripts/prepare-bundle.mjs # 把 vendor 包放入 node_modules
 node scripts/verify-pack.mjs    # 校验 npm pack 文件清单
 node scripts/pack.mjs           # 生成 dist/dsh-tree-session-0.4.0.tgz
 ```
+
+自动发布：推送 `v*` tag 会触发 `.github/workflows/release.yml`，构建 `dist/dsh-tree-session-<version>.tgz`，并创建/更新带 tarball 附件的 GitHub Release。
 
 登录 npm 后发布：
 

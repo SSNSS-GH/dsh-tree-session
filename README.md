@@ -73,6 +73,14 @@ dsh plugin --profile web add ./dsh-tree-session-0.4.0.tgz
 
 `dsh plugin add` installs the package and automatically appends the bundle to `dsh.profile.bundles` in the target profile's `package.json`.
 
+### From a GitHub Release
+
+Release assets are built automatically by GitHub Actions when a `v*` tag is pushed. Install the tarball directly by URL:
+
+```bash
+dsh plugin --profile web add https://github.com/SSNSS-GH/dsh-tree-session/releases/download/v0.4.0/dsh-tree-session-0.4.0.tgz
+```
+
 ### Verify
 
 ```bash
@@ -112,6 +120,8 @@ node scripts/prepare-bundle.mjs # stage vendor packages into node_modules
 node scripts/verify-pack.mjs    # verify exact npm pack file list
 node scripts/pack.mjs           # build dist/dsh-tree-session-0.4.0.tgz
 ```
+
+Release automation: pushing a `v*` tag runs `.github/workflows/release.yml`, builds `dist/dsh-tree-session-<version>.tgz`, and creates or updates the GitHub Release with the tarball attached.
 
 Publish to npm (after `npm login`):
 
