@@ -1,0 +1,46 @@
+{
+  "name": "dsh-tree-session-persistence",
+  "version": "0.4.0",
+  "description": "Tree-session persistence for DSH 0.2.1: local fork of the official JSONL backend plus prefix-delta branch storage.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SSNSS-GH/dsh-tree-session.git",
+    "directory": "vendor/dsh-tree-session-persistence"
+  },
+  "bugs": {
+    "url": "https://github.com/SSNSS-GH/dsh-tree-session/issues"
+  },
+  "homepage": "https://github.com/SSNSS-GH/dsh-tree-session#readme",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "0.2.1-rc.2"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-session-format": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-session-format-catalog": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-session-format-v3-to-v4": "0.2.1-rc.2",
+    "@deepseek-ai/node-addon-system": "~0.1.2",
+    "@deepseek-ai/schemastery": "~3.18.5",
+    "koffi": "3.1.1",
+    "p-limit": "7.3.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.5",
+    "@deepseek-ai/dsh-session": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-session-persistence": "0.2.1-rc.2"
+  }
+}

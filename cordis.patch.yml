@@ -1,0 +1,26 @@
+# dsh-tree-session bundle patch.
+# Applied after @deepseek-ai/dsh-base and @deepseek-ai/dsh-web-app.
+# Official files remain untouched; these rows replace the official behavior.
+- id: session-persistence-jsonl
+  disabled: true
+- id: ui-conversation
+  disabled: true
+- id: ui-chat
+  disabled: true
+- id: ui-workspace
+  disabled: true
+- insert:
+    - id: tree-session-persistence
+      name: dsh-tree-session-persistence
+      config:
+        root: !!js dshHomePath('sessions')
+        compression: zstd
+        treeRoot: !!js dshHomePath('tree-sessions')
+    - id: dsh-tree-session
+      name: dsh-tree-session
+    - id: ui-conversation-tree
+      name: dsh-tree-session-ui-conversation
+    - id: ui-chat-tree
+      name: dsh-tree-session-ui-chat
+    - id: ui-workspace-tree
+      name: dsh-tree-session-ui-workspace
