@@ -53,14 +53,13 @@ jobs:
         run: |
           set -euo pipefail
           ASSET=$(ls dist/dsh-tree-session-*.tgz | head -n 1)
+          ALIAS=dist/dsh-tree-session.tgz
+          cp "$ASSET" "$ALIAS"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$ASSET" --clobber
+            gh release upload "$TAG" "$ASSET" "$ALIAS" --clobber
             gh release edit "$TAG" --title "$TAG" --notes-file dist/release-notes.md
             echo "Updated existing release $TAG"
           else
-            gh release create "$TAG" "$ASSET" \
-              --title "$TAG" \
-              --notes-file dist/release-notes.md \
-              --verify-tag
+            gh release create "$TAG" "$ASSET" "$ALIAS"               --title "$TAG"               --notes-file dist/release-notes.md               --verify-tag
             echo "Created release $TAG"
           fi
