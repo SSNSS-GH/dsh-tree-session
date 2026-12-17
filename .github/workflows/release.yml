@@ -35,6 +35,9 @@ jobs:
       - name: Map layout overlap test
         run: node tests/map-layout.test.mjs
 
+      - name: Navigation contract test
+        run: node tests/navigation-contract.test.mjs
+
       - name: Verify npm package contents
         run: node scripts/verify-pack.mjs
 

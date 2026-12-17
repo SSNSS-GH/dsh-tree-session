@@ -16,5 +16,7 @@ jobs:
         run: node scripts/check-syntax.mjs
       - name: Map layout overlap test
         run: node tests/map-layout.test.mjs
+      - name: Navigation contract test
+        run: node tests/navigation-contract.test.mjs
       - name: npm pack inspection
         run: node scripts/verify-pack.mjs

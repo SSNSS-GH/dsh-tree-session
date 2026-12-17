@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.2 — 2026-12-17
+
+Fix official DSH session navigation inside tree-shaped sessions.
+
+- Official session opens (parent breadcrumb, subagent catalog, session links)
+  now open the exact target session instead of resolving a root id through the
+  tree's "resume last session" map; returning from a child session to the main
+  session works again.
+- Official cross-session jumps now force the conversation view (对话) after
+  opening the target, so a stale per-session `tree-map` preference can no
+  longer make subagent jumps land on the map tab.
+- The sidebar's tree resume behavior is preserved by resolving the root only in
+  the sidebar open helper.
+- Added `tests/navigation-contract.test.mjs` covering exact parent opens,
+  subagent address jumps, forced chat view, and sidebar resolution.
+
 ## 0.4.1 — 2026-12-16
 
 Fix session-map card overlap when multiple subagents are started concurrently.

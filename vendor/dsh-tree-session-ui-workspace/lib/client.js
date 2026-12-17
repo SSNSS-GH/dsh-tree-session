@@ -1469,9 +1469,12 @@ window.__ModuleLoader__.load({
 				}
 			}
 			openSession(target) {
-				const ui = globalThis.__DSH_TREE_UI__;
-				const resolved = ui?.isDirectOpen?.(target) === true ? target : (ui?.resolveOpen?.(target) ?? target);
-				this.replaceMain(resolved, this.lifetime.signal, "reveal");
+				const previous = this.mainReference?.sessionId ?? this.selection?.getSnapshot?.().sessionId;
+				this.replaceMain(target, this.lifetime.signal, "reveal");
+				const next = this.selection?.getSnapshot?.().sessionId;
+				if (typeof next === "string" && next.length > 0 && next !== previous) {
+					globalThis.__DSH_TREE_UI__?.forceChat?.(next);
+				}
 			}
 			openWorkspace(workspaceId, beforeOpen, options = {}) {
 				return this.openWorkspaceSession(workspaceId, beforeOpen, options);
@@ -5071,7 +5074,9 @@ window.__ModuleLoader__.load({
 			};
 			const pickerFlowSource = flowSource("conversation.hero.workspace.directoryFlow");
 			const openSession = (sessionId) => {
-				uiWorkspace.openSession(sessionId);
+				const ui = globalThis.__DSH_TREE_UI__;
+				const resolved = ui?.isDirectOpen?.(sessionId) === true ? sessionId : (ui?.resolveOpen?.(sessionId) ?? sessionId);
+				uiWorkspace.openSession(resolved);
 			};
 			const pinnedSet = derive(workspaces.list, (snapshot) => new Set(snapshot.pinnedSessionIds));
 			const archivedSet = derive(workspaces.list, (snapshot) => new Set(snapshot.archivedSessionIds));
