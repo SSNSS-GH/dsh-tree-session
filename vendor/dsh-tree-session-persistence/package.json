@@ -1,6 +1,6 @@
 {
   "name": "dsh-tree-session-persistence",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Tree-session persistence for DSH 0.2.1: local fork of the official JSONL backend plus prefix-delta branch storage.",
   "license": "MIT",
   "type": "module",

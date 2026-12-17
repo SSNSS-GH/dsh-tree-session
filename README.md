@@ -78,7 +78,7 @@ dsh plugin --profile web add ./dsh-tree-session-0.4.0.tgz
 Release assets are built automatically by GitHub Actions when a `v*` tag is pushed. Install the tarball directly by URL:
 
 ```bash
-dsh plugin --profile web add https://github.com/SSNSS-GH/dsh-tree-session/releases/download/v0.4.0/dsh-tree-session-0.4.0.tgz
+dsh plugin --profile web add https://github.com/SSNSS-GH/dsh-tree-session/releases/latest/download/dsh-tree-session.tgz
 ```
 
 ### Verify

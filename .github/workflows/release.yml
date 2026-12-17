@@ -32,6 +32,9 @@ jobs:
       - name: Check syntax and bundle patch
         run: node scripts/check-syntax.mjs
 
+      - name: Map layout overlap test
+        run: node tests/map-layout.test.mjs
+
       - name: Verify npm package contents
         run: node scripts/verify-pack.mjs
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.1 — 2026-12-16
+
+Fix session-map card overlap when multiple subagents are started concurrently.
+
+- Replaced ad-hoc agent placement with deterministic depth columns and a
+  per-column vertical cursor, matching the non-overlap principle of the
+  original dsh-nested-followups tree layout.
+- Every branch, subagent, and child-session owns a column by tree depth;
+  sibling and nested agents are stacked without overlapping agent cards or
+  their own turn cards.
+- Subagent cards and their own turns form one vertical block, with smooth
+  curve edges between adjacent columns.
+- Fit view can zoom down to 0.22 (0.2 manually) for large trees.
+- Added `tests/map-layout.test.mjs` (120+ card stress fixture with overlap
+  assertions) to CI and the release workflow.
+
 ## 0.4.0 — 2026-12-16
 
 First community-facing npm release for DSH `0.2.1-rc.2`.

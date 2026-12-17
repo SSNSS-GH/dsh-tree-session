@@ -19,7 +19,8 @@ if (start >= 0) {
   body = changelog.slice(start, next >= 0 ? next : undefined).trim();
 }
 const asset = `${manifest.name}-${manifest.version}.tgz`;
-const installUrl = `https://github.com/SSNSS-GH/dsh-tree-session/releases/download/${tag}/${asset}`;
+const latestAsset = 'dsh-tree-session.tgz';
+const installUrl = `https://github.com/SSNSS-GH/dsh-tree-session/releases/latest/download/${latestAsset}`;
 const notes = [
   body || `Release ${tag}`,
   '',

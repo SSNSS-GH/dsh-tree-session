@@ -1,6 +1,6 @@
 {
   "name": "dsh-tree-session-ui-conversation",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Tree Session local fork of @deepseek-ai/dsh-client-ui-conversation for DSH 0.2.1-rc.2",
   "license": "MIT",
   "type": "module",

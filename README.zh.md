@@ -71,7 +71,7 @@ dsh plugin --profile web add ./dsh-tree-session-0.4.0.tgz
 推送 `v*` tag 时，GitHub Actions 会自动构建 tarball 并创建/更新 Release。也可以直接用 Release 附件 URL 安装：
 
 ```bash
-dsh plugin --profile web add https://github.com/SSNSS-GH/dsh-tree-session/releases/download/v0.4.0/dsh-tree-session-0.4.0.tgz
+dsh plugin --profile web add https://github.com/SSNSS-GH/dsh-tree-session/releases/latest/download/dsh-tree-session.tgz
 ```
 
 ### 验证
