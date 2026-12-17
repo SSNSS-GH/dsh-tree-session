@@ -1,6 +1,6 @@
 {
   "name": "dsh-tree-session-ui-chat",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Tree Session local fork of @deepseek-ai/dsh-client-ui-chat for DSH 0.2.1-rc.2",
   "license": "MIT",
   "type": "module",
@@ -37,14 +37,14 @@
         "@deepseek-ai/dsh-api-session-controller",
         "@deepseek-ai/dsh-api-workspace-controller",
         "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
+        "dsh-tree-session-ui-conversation",
         "@deepseek-ai/dsh-client-ui-input-trigger",
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-session",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "dsh-tree-session-ui-workspace"
       ],
       "platform": "web"
     }

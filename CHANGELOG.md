@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.3 — 2026-12-17
+
+Reduce session-loading interference and make client plugin ordering explicit.
+
+- The tree client no longer forces a full `session.list` refresh when the
+  plugin starts. On large homes (1,100+ sessions) that refresh was unnecessary
+  work during conversation loading; the explicit open path still refreshes
+  only when it needs to resolve a missing session id.
+- Tree-index polling now waits until the tab is visible again, debounces list
+  notifications to 1s, and skips state updates/renders when `listTrees` returns
+  an unchanged index.
+- Fixed `dsh.client.inject` metadata in the root plugin and the three
+  replacement UI packages: they now declare the actual replacement module ids
+  (`dsh-tree-session-ui-conversation` / `dsh-tree-session-ui-workspace`) instead
+  of the disabled official UI rows, so the client module graph loads the
+  replacement UI in a deterministic order alongside third-party plugins such
+  as `dsh-smooth-stream`.
+- Added `tests/streaming-contract.test.mjs`: guards the official
+  `assistant/live-chunk` → `assistant-step` live-stream fold byte-for-byte,
+  verifies client module ordering metadata, and checks the startup refresh
+  guard.
+
 ## 0.4.2 — 2026-12-17
 
 Fix official DSH session navigation inside tree-shaped sessions.
